@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   BarChart3,
+  ClipboardCheck,
   Loader2,
   LogOut,
   MapPin,
@@ -26,17 +27,23 @@ const NAV_ITEMS: NavItem[] = [
   {
     href: "/perfil",
     label: "Perfil de Marca",
-    shortLabel: "Mi marca",
+    shortLabel: "Marca",
     icon: Store,
     available: true,
   },
   {
+    href: "/diagnostico",
+    label: "Diagnóstico",
+    shortLabel: "Plan",
+    icon: ClipboardCheck,
+    available: true,
+  },
+  {
     href: "/contenido",
-    label: "Textos e Ideas",
+    label: "Textos y Calendario",
     shortLabel: "Textos",
     icon: Sparkles,
-    available: false,
-    phaseLabel: "Fase 2",
+    available: true,
   },
   {
     href: "/alcance",
@@ -202,9 +209,9 @@ export function DashboardShell({ userEmail, children }: DashboardShellProps) {
       {/* Barra inferior móvil (360px+) */}
       <nav
         aria-label="Navegación móvil"
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-emerald-900/10 bg-white/95 px-2 py-1.5 backdrop-blur-xs md:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-emerald-900/10 bg-white/95 px-1.5 py-1.5 backdrop-blur-xs md:hidden"
       >
-        <ul className="mx-auto grid max-w-md grid-cols-4 gap-1">
+        <ul className="mx-auto grid max-w-md grid-cols-5 gap-0.5">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const isActive =
@@ -215,10 +222,10 @@ export function DashboardShell({ userEmail, children }: DashboardShellProps) {
                 <li key={item.href}>
                   <span
                     aria-disabled="true"
-                    className="flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl px-1 text-[11px] font-medium text-slate-400"
+                    className="flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl px-0.5 text-[10px] font-medium text-slate-400"
                   >
                     <Icon className="h-4 w-4" aria-hidden="true" />
-                    <span className="truncate">{item.shortLabel}</span>
+                    <span className="max-w-full truncate">{item.shortLabel}</span>
                   </span>
                 </li>
               );
@@ -228,7 +235,7 @@ export function DashboardShell({ userEmail, children }: DashboardShellProps) {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className={`flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl px-1 text-[11px] font-bold transition-colors ${
+                  className={`flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl px-0.5 text-[10px] font-bold transition-colors ${
                     isActive
                       ? "bg-brand-sage text-brand-dark"
                       : "text-slate-600 hover:bg-slate-50"
@@ -240,7 +247,7 @@ export function DashboardShell({ userEmail, children }: DashboardShellProps) {
                     }`}
                     aria-hidden="true"
                   />
-                  <span className="truncate">{item.shortLabel}</span>
+                  <span className="max-w-full truncate">{item.shortLabel}</span>
                 </Link>
               </li>
             );

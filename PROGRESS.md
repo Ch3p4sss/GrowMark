@@ -6,7 +6,7 @@ Checklist vivo de avance por fases para coordinación y handoff entre desarrolla
 
 ## Estado General
 
-- **Fase actual:** Fase 1 completada (listo para iniciar Fase 2 previa confirmación).
+- **Fase actual:** Fase 2 completada (listo para iniciar Fase 3 previa confirmación).
 - **Repositorio remoto objetivo:** `https://github.com/Ch3p4sss/GrowMark.git` (rama `main`).
 
 ---
@@ -48,12 +48,13 @@ Checklist vivo de avance por fases para coordinación y handoff entre desarrolla
 
 ---
 
-## Fase 2: Motor IA *(Pendiente)*
+## Fase 2: Motor IA *(Completada)*
 
-- [ ] Instalar `@google/genai` y configurar cliente servidor en `src/lib/gemini/`.
-- [ ] Implementar `/diagnostico` (diagnóstico rápido del negocio).
-- [ ] Implementar `/contenido` y `/api/ai/generate-copy` (**US19**: 3 propuestas en español, máx. 2,200 caracteres, con hashtags y botón de copiar en un toque).
-- [ ] Implementar calendario mensual sugerido con estados (`borrador`, `listo`, `copiado`).
+- [x] Instalar `@google/genai` y configurar cliente servidor en `src/lib/gemini/` (`client.ts` y `prompts.ts` usando `gemini-3.8-flash` con salida JSON estructurada y contexto del Perfil de Marca).
+- [x] Implementar `/diagnostico` y `/api/ai/diagnostic` conectados a `business_diagnostics` (presupuesto en S/, objetivo principal, público, recomendaciones prácticas sin tecnicismos y frecuencia semanal sugerida).
+- [x] Implementar `/contenido` y `/api/ai/generate-copy` (**US19**: exactamente 3 propuestas en español de Perú, validación estricta <= 2,200 caracteres, hashtags, edición, botón de copiar en 1 toque y guardado de estado `borrador`, `listo`, `copiado`).
+- [x] Implementar calendario mensual sugerido (`/api/ai/calendar` + pestaña Calendario en `/contenido` con vista por fecha `scheduled_date`, asignación/cambio rápido de fecha e ideas rápidas del mes).
+- [x] Habilitar navegación móvil/escritorio hacia `/diagnostico` y `/contenido`, verificar `npm run build` y probar en vista móvil (`360px`).
 
 ---
 
@@ -74,4 +75,4 @@ Checklist vivo de avance por fases para coordinación y handoff entre desarrolla
 
 ## Siguiente Paso Exacto
 
-1. Esperar confirmación del product owner antes de empezar a programar la **Fase 2 (Motor IA: Diagnóstico, Generador de Copys US19 y Calendario)**.
+1. Esperar confirmación del product owner antes de empezar a programar la **Fase 3 (Alcance y Contacto: enlaces `wa.me` US30 y mapa Leaflet 5–25 km US28)**.

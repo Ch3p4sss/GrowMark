@@ -1,5 +1,40 @@
 export const MAX_LOGO_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
 export const ALLOWED_LOGO_MIME_TYPES = ["image/png", "image/jpeg"] as const;
+export const MAX_COPY_LENGTH = 2200;
+
+export function formatPen(amount: number): string {
+  const safe = Number.isFinite(amount) && amount >= 0 ? amount : 0;
+  return `S/ ${safe.toLocaleString("es-PE", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })}`;
+}
+
+export function clampCopyText(text: string, maxLength = MAX_COPY_LENGTH): string {
+  const cleaned = text.trim();
+  if (cleaned.length <= maxLength) return cleaned;
+  return `${cleaned.slice(0, maxLength - 1).trimEnd()}…`;
+}
+
+export function normalizeHashtags(rawTags: unknown): string[] {
+  if (!Array.isArray(rawTags)) return [];
+  const seen = new Set<string>();
+  const result: string[] = [];
+
+  for (const item of rawTags) {
+    if (typeof item !== "string") continue;
+    const compact = item.trim().replace(/\s+/g, "");
+    if (!compact) continue;
+    const tag = compact.startsWith("#") ? compact : `#${compact}`;
+    const key = tag.toLowerCase();
+    if (!seen.has(key) && tag.length > 1) {
+      seen.add(key);
+      result.push(tag);
+    }
+  }
+
+  return result.slice(0, 8);
+}
 
 export const PERU_INDUSTRIES = [
   "Restaurante o comida",

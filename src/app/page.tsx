@@ -86,9 +86,9 @@ export default async function HomePage() {
             </p>
           </article>
 
-          <article className="rounded-2xl border border-emerald-900/10 bg-white/80 p-4 shadow-2xs">
-            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-              Próximamente · Fase 2
+          <article className="rounded-2xl border border-emerald-900/10 bg-white p-4 shadow-2xs">
+            <p className="text-xs font-semibold uppercase tracking-wide text-brand-primary">
+              Disponible hoy
             </p>
             <h2 className="mt-1 text-base font-bold text-brand-dark">
               Textos listos con IA
