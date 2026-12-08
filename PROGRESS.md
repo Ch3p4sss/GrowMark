@@ -6,7 +6,7 @@ Checklist vivo de avance por fases para coordinación y handoff entre desarrolla
 
 ## Estado General
 
-- **Fase actual:** Fase 0 completada (listo para iniciar Fase 1 previa confirmación).
+- **Fase actual:** Fase 1 completada (listo para iniciar Fase 2 previa confirmación).
 - **Repositorio remoto objetivo:** `https://github.com/Ch3p4sss/GrowMark.git` (rama `main`).
 
 ---
@@ -32,17 +32,19 @@ Checklist vivo de avance por fases para coordinación y handoff entre desarrolla
 
 ---
 
-## Fase 1: Base y Perfil de Marca *(Pendiente — NO iniciada)*
+## Fase 1: Base y Perfil de Marca *(Completada)*
 
-- [ ] Instalar `@supabase/supabase-js` y `@supabase/ssr`.
-- [ ] Crear clientes de Supabase (`src/lib/supabase/client.ts`, `server.ts`, `middleware.ts`).
-- [ ] Implementar autenticación en español (`/login`, `/registro`, cierre de sesión y protección de rutas).
-- [ ] Implementar `/perfil` con formulario mobile-first de Perfil de Marca:
-  - Nombre del negocio y rubro.
-  - Subida de logo PNG/JPG (máximo 5 MB) al bucket `brand-logos`.
-  - Selector de colores de marca (primario y secundario).
-  - Número de WhatsApp (validación Perú).
-- [ ] Crear navegación base mobile-first (barra inferior en celular + barra lateral en escritorio).
+- [x] Instalar `@supabase/supabase-js` y `@supabase/ssr` (y `lucide-react` para iconos).
+- [x] Crear clientes de Supabase (`src/lib/supabase/client.ts`, `server.ts`, `middleware.ts` y `src/middleware.ts`).
+- [x] Implementar autenticación en español (`/login`, `/registro`, `/auth/callback`, cierre de sesión, redirección en `/` y protección de rutas del panel).
+- [x] Implementar `/perfil` con formulario mobile-first de Perfil de Marca conectado a `brand_profiles` y al bucket `brand-logos`:
+  - Nombre del negocio y rubro (con rubros comunes en Perú + opción personalizada).
+  - Subida de logo PNG/JPG (máximo 5 MB) al bucket `brand-logos` (`<user_id>/logo.<ext>`).
+  - Selector de colores de marca primario y secundario (HEX) con vista previa en vivo.
+  - Número de WhatsApp con validación y normalización Perú (`+51`).
+  - Creación y edición mediante `upsert` por usuario.
+- [x] Crear navegación base mobile-first (`DashboardShell`: barra inferior en celular 360px+ y barra lateral en escritorio).
+- [x] Verificar `npm run build` y probar en navegador vista móvil (`360px`).
 
 ---
 
@@ -72,4 +74,4 @@ Checklist vivo de avance por fases para coordinación y handoff entre desarrolla
 
 ## Siguiente Paso Exacto
 
-1. Esperar confirmación del product owner antes de empezar a programar la **Fase 1 (Base y Perfil)**.
+1. Esperar confirmación del product owner antes de empezar a programar la **Fase 2 (Motor IA: Diagnóstico, Generador de Copys US19 y Calendario)**.
