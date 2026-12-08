@@ -1,0 +1,11 @@
+{
+  "name": "GrowMark — Marketing asistido para tu negocio",
+  "short_name": "GrowMark",
+  "description": "Plataforma de marketing digital asistido por IA para PYMES en Perú. Crea textos para tus redes, comparte tu WhatsApp y mide tus ventas en Soles.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FDF6E9",
+  "theme_color": "#0B6B57",
+  "lang": "es-PE",
+  "orientation": "portrait"
+}
